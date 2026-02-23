@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Official Love Application 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 14px 25px;
+            font-size: 18px;
+            background: #d63384;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ad1457;
+            transform: scale(1.05);
+        }
+
+        /* POPUP STYLE */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .love-text {
+            font-size: 22px;
+            color: #c2185b;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            background: #c2185b;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 Official Girlfriend Application 💖</h1>
+    <p><b>Programmed by: <br> Martin K Kangogo 💌</b></p>
+
+    <input type="text" id="name" placeholder="Applicant Name 😍">
+    <textarea id="reason" placeholder="Why do you deserve Martin's heart? 💕"></textarea>
+    <input type="text" id="future" placeholder="Do you see marriage with him? 💍">
+    <input type="text" id="promise" placeholder="Will you love him forever? 🥺">
+
+    <button onclick="approveLove()">Submit Application ❤️</button>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>Application Approved 💍✨</h2>
+        <div class="love-text" id="finalMessage"></div>
+        <button class="close-btn" onclick="closePopup()">Close 💖</button>
+    </div>
+</div>
+
+<script>
+
+function approveLove() {
+
+    let name = document.getElementById("name").value;
+
+    if (name === "") {
+        alert("Please enter your beautiful name first 💖");
+        return;
+    }
+
+    let message = `
+        Dear ${name} 💕<br><br>
+
+        Your boyfriend Loves♥️ you more than you love him 💖<br><br>
+
+        You are His everything 💞<br><br>
+
+        Your loving husband 💕 💖<br><br>
+
+        The father to your future Kids 💞 🔮 💝<br><br>
+
+        But remember something sweet… 😌<br><br>
+
+        ${name}, your boyfriend loves YOU more than you love him ❤️🔥
+    `;
+
+    document.getElementById("finalMessage").innerHTML = message;
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
